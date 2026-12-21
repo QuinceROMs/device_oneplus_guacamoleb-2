@@ -39,6 +39,9 @@ odm/lib64/libarcsoft_dualcam_refocus_uw.so;SYMLINK=vendor/lib64/libarcsoft_dualc
 vendor/lib64/hw/camera.qcom.so|b39e21aa9fc6a658c467e17a16befcf5a8a0ef99
 vendor/lib64/hw/com.qti.chi.override.so|c1dcb5ced3f1883a9340293937fd020536007032
 
+# Camera - SO2821 OIS packed from LineageOS/android_kernel_oneplus_sm8150
+vendor/firmware/onsemi/lc898124ep3-guacamoleb-semco.bin|80cd73e57b5b74b23bbf07ad4896bfff541a0cc8
+
 # Fingerprint
 odm/vendor/firmware/gfp9508.b00
 odm/vendor/firmware/gfp9508.b01

@@ -18,7 +18,11 @@ from extract_utils.main import (
 )
 from extract_utils.utils import file_path_sha1
 
-AUDIO_HAL = 'vendor/lib/hw/audio.primary.msmnile.so'
+# These local builds cannot be recovered from a stock dump.
+PRESERVED_BLOBS = (
+    'vendor/firmware/onsemi/lc898124ep3-guacamoleb-semco.bin',
+    'vendor/lib/hw/audio.primary.msmnile.so',
+)
 
 namespace_imports = [
     'vendor/oneplus/sm8150-common',
@@ -39,31 +43,32 @@ blob_fixups: blob_fixups_user_type = {
 
 
 class GuacamolebModule(ExtractUtilsModule):
-    # The source-built HAL is listed for makefile generation only.
     def parse(self, regenerate, section):
         super().parse(regenerate, section)
-        self.audio_hal = Path(self.vendor_path, 'proprietary', AUDIO_HAL)
-        entries = (
-            f for group in self.proprietary_files
-            for f in group.file_list.all_files if f.dst == AUDIO_HAL
-        )
-        entry = next(entries, None)
-        if entry is None or not entry.hash:
-            raise SystemExit(f'Pin {AUDIO_HAL} in proprietary-files.txt')
-        if (not self.audio_hal.is_file()
-                or file_path_sha1(self.audio_hal) != entry.hash):
-            raise SystemExit(f'Restore the pinned prebuilt at {self.audio_hal}')
+        pins = {
+            f.dst: f.hash for group in self.proprietary_files
+            for f in group.file_list.all_files if f.dst in PRESERVED_BLOBS
+        }
+        self.preserved = []
+        for dst in PRESERVED_BLOBS:
+            if not pins.get(dst):
+                raise SystemExit(f'Pin {dst} in proprietary-files.txt')
+            path = Path(self.vendor_path, 'proprietary', dst)
+            if not path.is_file() or file_path_sha1(path) != pins[dst]:
+                raise SystemExit(f'Restore the pinned prebuilt at {path}')
+            self.preserved.append(path)
 
     def cleanup(self, skip_firmware=False):
-        data = self.audio_hal.read_bytes()
+        data = {path: path.read_bytes() for path in self.preserved}
         try:
             super().cleanup(skip_firmware)
         finally:
-            self.audio_hal.parent.mkdir(parents=True, exist_ok=True)
-            self.audio_hal.write_bytes(data)
+            for path, content in data.items():
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(content)
 
     def process_file(self, file, *args, **kwargs):
-        if file.dst == AUDIO_HAL:
+        if file.dst in PRESERVED_BLOBS:
             return True
         return super().process_file(file, *args, **kwargs)
 
