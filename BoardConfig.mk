@@ -14,7 +14,11 @@ TARGET_SCREEN_DENSITY := 420
 
 # Kernel
 BOARD_KERNEL_CMDLINE += androidboot.boot_devices=soc/1d84000.ufshc
-TARGET_KERNEL_CONFIG += vendor/oplus_non_dynamic.config
+TARGET_DTB_LIST_WILDCARD := qcom/sm8150-oneplus-guacamoleb
+BOARD_DTBO_CFG := $(DEVICE_PATH)/neptune-dtbo.cfg
+
+# Keep the boot v2 recovery DTBO when generating target files.
+BOARD_COPY_BOOT_IMAGE_TO_TARGET_FILES := true
 
 # Partitions
 BOARD_BOOTIMAGE_PARTITION_SIZE := 100663296
