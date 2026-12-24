@@ -13,7 +13,7 @@ odm/etc/acdbdata/Speaker_cal.acdb
 
 # Audio
 # OnePlus 7 audio HAL port based on LineageOS/android_hardware_qcom_audio
-vendor/lib/hw/audio.primary.msmnile.so|591c2de140ce81214bb582aad2759bc4c2c06684
+vendor/lib/hw/audio.primary.msmnile.so|1d50a238b88cadf91c6f614bf580f40d5eee7b32
 
 # Camera
 odm/etc/camera/vidhance_calibration|8e5b3e06df2081dd16af0dbc5ab98210efe8f51d
