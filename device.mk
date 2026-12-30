@@ -45,7 +45,6 @@ PRODUCT_PACKAGES += \
 
 # AlertSlider
 PRODUCT_PACKAGES += \
-    EvoXSystemUIOverlay \
     AlertSliderOverlay
 
 # Shipping API
